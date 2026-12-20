@@ -1,0 +1,397 @@
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/700.css";
+@import "@fontsource/cairo/900.css";
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Cairo, system-ui, sans-serif;
+  background: #d9c49a;
+  color: #10231b;
+}
+#app {
+  position: fixed;
+  inset: 0;
+}
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+button {
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  pointer-events: none;
+  z-index: 5;
+}
+.brand,
+#stats,
+#soundBtn {
+  background: rgba(8, 47, 36, 0.88);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 900;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+.brand small {
+  color: #facc15;
+}
+#soundBtn {
+  pointer-events: auto;
+  font-size: 13px;
+}
+#stats {
+  font-size: 14px;
+}
+#objective {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+}
+#menu,
+#result {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  background: rgba(255, 252, 244, 0.96);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+#menu h1 {
+  margin: 0;
+  font-size: clamp(38px, 10vw, 58px);
+  font-weight: 900;
+  color: #0b3d2e;
+  line-height: 1.1;
+}
+.tag {
+  margin: 6px 0 16px;
+  font-weight: 700;
+  color: #57534e;
+}
+#levels,
+#garage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#garage {
+  grid-template-columns: repeat(4, 1fr);
+}
+.card {
+  background: #0b3d2e;
+  color: #fff;
+  padding: 14px 10px;
+  text-align: right;
+}
+.card small {
+  display: block;
+  color: #fde68a;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.card:disabled {
+  opacity: 0.38;
+}
+.card.selected {
+  outline: 4px solid #facc15;
+  background: #14532d;
+}
+.swatch {
+  display: block;
+  height: 22px;
+  border-radius: 8px;
+  margin-bottom: 7px;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+#menu h2 {
+  margin: 18px 0 8px;
+  font-size: 18px;
+}
+.hint {
+  color: #78716c;
+  font-size: 13px;
+}
+#installBtn {
+  margin-top: 14px;
+  background: #f59e0b;
+  color: #111;
+  padding: 12px 22px;
+}
+#result h2 {
+  font-size: 34px;
+  margin: 0;
+}
+#stars {
+  font-size: 42px;
+  color: #f59e0b;
+  letter-spacing: 4px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.row button {
+  background: #0b3d2e;
+  color: #fff;
+  padding: 13px 18px;
+}
+#controls {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+#controls button {
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+#controls button:active {
+  transform: scale(0.95);
+  filter: brightness(1.15);
+}
+.steer {
+  display: flex;
+  gap: 12px;
+  direction: ltr;
+}
+.steer button {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 34px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b3d2e;
+}
+.pedals {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.pedals button {
+  width: 82px;
+  color: #fff;
+  font-size: 18px;
+}
+#gasBtn {
+  height: 118px;
+  background: #16a34a;
+}
+#brakeBtn {
+  height: 92px;
+  background: #dc2626;
+}
+#hornBtn,
+#pauseBtn {
+  position: absolute;
+  bottom: 132px;
+  background: rgba(8, 47, 36, 0.9);
+  color: #fff;
+  padding: 11px 16px;
+}
+#hornBtn {
+  right: 16px;
+}
+#pauseBtn {
+  left: 16px;
+}
+#toast {
+  position: absolute;
+  z-index: 7;
+  top: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+@media (max-width: 480px) {
+  .steer button {
+    width: 74px;
+    height: 74px;
+  }
+  .pedals button {
+    width: 74px;
+  }
+  #garage {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .brand {
+    font-size: 14px;
+  }
+  #stats {
+    display: none;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#objective {
+  max-width: calc(100vw - 16px);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#camBtn {
+  position: absolute;
+  right: 16px;
+  bottom: 190px;
+  background: rgba(8, 47, 36, 0.9);
+  color: #fff;
+  padding: 11px 16px;
+}
+
+.steer {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+#wheelImg {
+  position: absolute;
+  inset: 0;
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+  transition: transform 0.08s linear;
+  pointer-events: none;
+}
+.steer button {
+  position: absolute;
+  top: 0;
+  width: 84px;
+  height: 168px;
+  background: transparent;
+  box-shadow: none !important;
+}
+.steer button:first-of-type {
+  left: 0;
+}
+.steer button:last-of-type {
+  right: 0;
+}
+.pedals button {
+  background: transparent;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  text-shadow: 0 2px 8px #000;
+}
+.pedals img {
+  width: 100%;
+  height: 104px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+#gasBtn img {
+  height: 132px;
+}
+.pedals button:active img {
+  transform: translateY(7px) scale(0.96);
+}
+@media (max-width: 480px) {
+  .steer,
+  #wheelImg {
+    width: 138px;
+    height: 138px;
+  }
+  .steer button {
+    width: 69px;
+    height: 138px;
+  }
+  .pedals button {
+    width: 70px;
+  }
+  .pedals img {
+    height: 88px;
+  }
+  #gasBtn img {
+    height: 112px;
+  }
+}
+
+#gasBtn,
+#brakeBtn {
+  background: transparent;
+}
+
+.ui-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-inline-end: 5px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+}
+.ui-icon.big {
+  width: 44px;
+  height: 44px;
+}
+#hornBtn,
+#camBtn,
+#pauseBtn {
+  display: flex;
+  align-items: center;
+}
+#camBtn {
+  position: absolute;
+  bottom: 188px;
+  right: 16px;
+  background: rgba(8, 47, 36, 0.9);
+  color: #fff;
+  padding: 11px 16px;
+}
